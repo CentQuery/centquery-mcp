@@ -1,0 +1,44 @@
+{
+  "name": "@centquery/mcp",
+  "version": "0.1.0",
+  "mcpName": "dev.centquery/mcp",
+  "description": "Official read-only MCP server for CentQuery Direct APIs and Marketplace catalog discovery.",
+  "type": "module",
+  "bin": {
+    "centquery-mcp": "bin/centquery-mcp.mjs"
+  },
+  "exports": {
+    ".": "./src/server.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {},
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "centquery",
+    "x402",
+    "datasets",
+    "ai-agents",
+    "base"
+  ],
+  "license": "MIT",
+  "homepage": "https://centquery.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CentQuery/centquery-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CentQuery/centquery-mcp/issues"
+  }
+}
