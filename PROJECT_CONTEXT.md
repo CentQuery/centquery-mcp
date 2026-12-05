@@ -30,12 +30,14 @@ Last updated: 2026-12-04. Public repository (`CentQuery/centquery-mcp`).
 - `centquery_list_direct_products` → `200 OK` from `https://centquery.dev/products/index.json`.
 - `centquery_list_marketplace_catalog` → `200 OK` from `https://marketplace.centquery.dev/api/v1/commercial/catalog` (`paymentSubmissionEnabled: false`, `itemCount: 0`).
 - `centquery_health` → `200 OK` on both `api.centquery.dev/health` and `marketplace.centquery.dev/health`.
-- **Not yet run:** `npm publish --access public` (awaiting `centquery` npm org creation + 2FA by Vasco) and live `centquery_inspect_gdp_offer` / `centquery_inspect_treasury_offer` calls.
+- **Not yet run / pending:**
+  - `npm publish --access public` for `@centquery/mcp@0.1.0` succeeded on 2026-12-05 (`+ @centquery/mcp@0.1.0`, shasum `735d25becc30c56dfea87e0feee4decae40f1664`), currently **pending npm registry propagation** (CDN returned 404 immediately after publish; live `npx -y @centquery/mcp@0.1.0` execution not yet verified).
+  - Live `centquery_inspect_gdp_offer` / `centquery_inspect_treasury_offer` calls.
 
 ## 4. Next Distribution Steps
 
-1. **npm (`@centquery/mcp@0.1.0`):** Create `centquery` npm org (contact email `founders`, individual founder accounts with 2FA + recovery in Bitwarden) and run `npm publish --access public`.
-2. **Official MCP Registry:** Submit `server.json` (`dev.centquery/mcp`) with `centquery.dev` domain verification.
-3. **x402scan & Glama:** Register/verify listings after npm publish.
-4. **Website sync (`CentQuery/CentQuery` branch `feat/site-marketplace-bridge-ux`):** Once `@centquery/mcp@0.1.0` is live on npm, update `#mcp-setup` and `#agents` snippets to `npx -y @centquery/mcp@0.1.0` (single source of truth).
+1. **npm (`@centquery/mcp@0.1.0`):** `centquery` org created and `npm publish --access public` completed; re-verify `npx -y @centquery/mcp@0.1.0` once npm propagation finishes.
+2. **Official MCP Registry:** Submit `server.json` (`dev.centquery/mcp`) via `mcp-publisher` (`login dns` with `centquery.dev` TXT record, or `io.github.centquery/mcp` via GitHub OAuth).
+3. **x402scan & Glama:** Register/verify listings after npm propagation.
+4. **Website sync (`CentQuery/CentQuery` branch `feat/site-marketplace-bridge-ux`):** Updated `#mcp-setup` and `#agents` snippets to `npx -y @centquery/mcp@0.1.0` (single source of truth).
 5. **Coinbase Bazaar (coordinate with Tomás):** `.well-known/x402.json` and `openapi.json` are not sufficient alone; requires `extensions.bazaar` (`declareDiscoveryExtension()`) in the `402` response + at least 1 settled CDP Facilitator payment.
