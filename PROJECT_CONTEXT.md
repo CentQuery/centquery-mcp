@@ -5,7 +5,7 @@ Last updated: 2026-12-04. Public repository (`CentQuery/centquery-mcp`).
 ## 1. Purpose & Ownership
 
 - **Package:** `@centquery/mcp` (`mcpName: dev.centquery/mcp`, version `0.1.0`).
-- **Owner:** Vasco (distribution, website, docs, MCP, npm, agent directories, buyer acquisition), running in parallel with Tomás (Marketplace commercial beta in `CentQuery/centquery-marketplace`).
+- **Workstream lead:** Vasco (distribution, website, docs, MCP, npm, agent directories, buyer acquisition), running in parallel with Tomás (Marketplace commercial beta). Both are equal co-founders; workstreams are coordination only, not permission boundaries. Either founder may independently authorize work under AGENTS.md.
 - **Scope:** Strictly read-only stdio MCP server for discovering CentQuery Direct APIs (`centquery.dev`, `api.centquery.dev`) and the public Marketplace catalog (`marketplace.centquery.dev`). No wallets, no signing, no payments, no new cloud infrastructure, $0 cost.
 
 ## 2. Current Implementation (`v0.1.0`)
@@ -49,8 +49,13 @@ Last updated: 2026-12-04. Public repository (`CentQuery/centquery-mcp`).
 ## 4. Next Distribution Steps
 
 1. **60s demo & outreach campaign:** Target 50 external MCP installs, 10 user conversations, 5 external buyers, 2 repeat buyers (€0 budget). Track metrics using existing endpoints (`https://api.npmjs.org/downloads/point/last-week/@centquery/mcp`, x402scan server page, and existing gateway/Supabase buyer counts — no new dashboard).
-2. **Coordinate with Tomás (`CentQuery/CentQuery`):**
+2. **Core follow-up (`CentQuery/CentQuery`): either co-founder may authorize and execute; coordinate overlapping work, no mandatory second-founder approval.**
    - Review/merge `feat/site-marketplace-bridge-ux` (site UX + `npx -y @centquery/mcp@0.1.0`).
-   - Review/merge/deploy Draft PR #154 (`https://github.com/CentQuery/CentQuery/pull/154`), then refresh x402scan so both GDP (`$0.01`) and Treasury (`$0.02`) appear.
+   - Review, mark ready, merge as appropriate and deploy Draft PR #154 after applicable technical checks and founder authorization (`https://github.com/CentQuery/CentQuery/pull/154`), then refresh x402scan so both GDP (`$0.01`) and Treasury (`$0.02`) appear.
    - Bazaar remains separate (already wired in Edge Function handlers; triggers automatically after a settled CDP Facilitator payment).
 3. *(Optional)* Claim `https://glama.ai/mcp/servers/CentQuery/centquery-mcp` on Glama.
+
+## 5. Governance handoff (2026-12-05)
+
+- Equal co-founder authority recorded in `AGENTS.md`. Vasco may authorize and carry out production discovery changes without obtaining Tomás's additional approval. Technical checks, existing read-only MCP scope, and safeguards remain unchanged.
+- PR #154 remains a separate code change; this governance update does not attest to an independent code review or deployment. No payment, DNS or cloud changes were performed for this governance update.
