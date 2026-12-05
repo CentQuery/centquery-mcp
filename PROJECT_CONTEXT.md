@@ -30,8 +30,10 @@ Last updated: 2026-12-04. Public repository (`CentQuery/centquery-mcp`).
 - `centquery_list_direct_products` → `200 OK` from `https://centquery.dev/products/index.json`.
 - `centquery_list_marketplace_catalog` → `200 OK` from `https://marketplace.centquery.dev/api/v1/commercial/catalog` (`paymentSubmissionEnabled: false`, `itemCount: 0`).
 - `centquery_health` → `200 OK` on both `api.centquery.dev/health` and `marketplace.centquery.dev/health`.
-- **Not yet run / pending:**
-  - `npm publish --access public` for `@centquery/mcp@0.1.0` succeeded on 2026-12-05 (`+ @centquery/mcp@0.1.0`, shasum `735d25becc30c56dfea87e0feee4decae40f1664`), currently **pending npm registry propagation** (CDN returned 404 immediately after publish; live `npx -y @centquery/mcp@0.1.0` execution not yet verified).
+- **Live npm verification (2026-12-05):**
+  - `npm publish --access public` for `@centquery/mcp@0.1.0` succeeded (`shasum 735d25becc30c56dfea87e0feee4decae40f1664`), `https://registry.npmjs.org/@centquery%2Fmcp/0.1.0` returned `HTTP 200`.
+  - Executed `npx -y @centquery/mcp@0.1.0` live with `initialize` + `tools/list`: returned `serverInfo.name = "centquery-mcp"` and all 5 read-only tools.
+- **Not yet run:**
   - Live `centquery_inspect_gdp_offer` / `centquery_inspect_treasury_offer` calls.
 
 ## 4. Next Distribution Steps
