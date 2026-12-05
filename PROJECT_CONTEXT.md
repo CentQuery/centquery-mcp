@@ -38,9 +38,11 @@ Last updated: 2026-12-04. Public repository (`CentQuery/centquery-mcp`).
   - Ed25519 signing key stored locally outside Git at `~/.config/centquery-mcp-registry/dev.centquery.ed25519.pem` (`0o600`) and backed up to the CentQuery Bitwarden organization (2026-12-05).
   - **Glama:** Verified live at `https://glama.ai/mcp/servers/CentQuery/centquery-mcp` (all 5 tools + `npx -y @centquery/mcp@0.1.0`; currently unclaimed).
   - **x402scan:** Verified and refreshed at `https://www.x402scan.com/server/f8be98e6-3689-40cc-af7f-5f183c8ed214`. Server description updated to GDP + Treasury, but `api.centquery.dev` OpenAPI discovery currently registers 1 resource (`GET /functions/v1/gdp-paid/release`) and warns to add `info.contact.email`.
-  - **Gateway OpenAPI & Bazaar audit (`CentQuery/CentQuery` branch `feat/gateway-openapi-treasury-discovery`):**
-    - Audited `supabase/functions/gdp-paid/handler.ts` and `supabase/functions/_shared/paid-release/handler.ts` (serving `us-treasury-paid`): both **already** register `bazaarResourceServerExtension` and `declareDiscoveryExtension()` from `@x402/extensions/bazaar` (no payment handler changes needed).
-    - Created separate PR branch `feat/gateway-openapi-treasury-discovery` updating `gateway/discovery.mjs` + `gateway/discovery.test.mjs` to expose `us-treasury-paid/release` (`0.02 USDC`) alongside `gdp-paid/release` (`0.01 USDC`) and `info.contact.email: "founders@centquery.dev"` without modifying payment/settlement/delivery logic or deploying to production.
+  - **Gateway OpenAPI & Bazaar audit (`CentQuery/CentQuery` PR #154, branch `feat/gateway-openapi-treasury-discovery`):**
+    - Confirmed live deployed Worker (`centquery-gateway-lab`, version `59fc246d-958f-4f82-a739-fcdfbbbc49aa`, deployment `833f3546-98dc-49b3-8529-f1ffcc0627e3`, `2026-11-27T16:06:53Z`) already has both `CENTQUERY_GDP_MAINNET_ENABLED` and `CENTQUERY_US_TREASURY_MAINNET_ENABLED` bindings.
+    - Audited `supabase/functions/gdp-paid/handler.ts` and `supabase/functions/_shared/paid-release/handler.ts` (serving `us-treasury-paid`): both **already** register `bazaarResourceServerExtension` and `declareDiscoveryExtension()` from `@x402/extensions/bazaar` (Bazaar kept separate from this PR).
+    - Draft PR opened: `https://github.com/CentQuery/CentQuery/pull/154` (`feat/gateway-openapi-treasury-discovery` -> `feat/treasury-commercial-data-qa-20261126`), modifying ONLY `gateway/discovery.mjs` + `gateway/discovery.test.mjs` to expose `us-treasury-paid/release` (`0.02 USDC`) alongside `gdp-paid/release` (`0.01 USDC`) and `info.contact.email: "founders@centquery.dev"`.
+    - Offline verification: `node --test gateway/*.test.mjs` **50/50 PASS**; `wrangler deploy --config wrangler.toml --dry-run` **PASS** (`28.39 KiB` / `7.44 KiB` gzip; zero live deployment performed).
 - **Not yet run:**
   - Live `centquery_inspect_gdp_offer` / `centquery_inspect_treasury_offer` calls.
 
@@ -49,6 +51,6 @@ Last updated: 2026-12-04. Public repository (`CentQuery/centquery-mcp`).
 1. **60s demo & outreach campaign:** Target 50 external MCP installs, 10 user conversations, 5 external buyers, 2 repeat buyers (€0 budget). Track metrics using existing endpoints (`https://api.npmjs.org/downloads/point/last-week/@centquery/mcp`, x402scan server page, and existing gateway/Supabase buyer counts — no new dashboard).
 2. **Coordinate with Tomás (`CentQuery/CentQuery`):**
    - Review/merge `feat/site-marketplace-bridge-ux` (site UX + `npx -y @centquery/mcp@0.1.0`).
-   - Review/merge/deploy `feat/gateway-openapi-treasury-discovery` (`gateway/discovery.mjs` with Treasury + `info.contact.email`), then refresh x402scan so both GDP (`$0.01`) and Treasury (`$0.02`) appear.
-   - `extensions.bazaar` is already wired in both `gdp-paid` and `us-treasury-paid` Edge Functions; Coinbase Bazaar indexing triggers automatically after a settled CDP Facilitator payment.
+   - Review/merge/deploy Draft PR #154 (`https://github.com/CentQuery/CentQuery/pull/154`), then refresh x402scan so both GDP (`$0.01`) and Treasury (`$0.02`) appear.
+   - Bazaar remains separate (already wired in Edge Function handlers; triggers automatically after a settled CDP Facilitator payment).
 3. *(Optional)* Claim `https://glama.ai/mcp/servers/CentQuery/centquery-mcp` on Glama.
