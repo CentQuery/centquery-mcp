@@ -35,13 +35,17 @@ Last updated: 2026-12-04. Public repository (`CentQuery/centquery-mcp`).
   - Executed `npx -y @centquery/mcp@0.1.0` live with `initialize` + `tools/list`: returned `serverInfo.name = "centquery-mcp"` and all 5 read-only tools.
   - Added single `TXT` record (`ccd7cbcca29b43b8314b55ad916a75a2`, `v=MCPv1; k=ed25519; p=tU5caF+569VC8god1T6erEukOfd26aG/ilpqZaJiDhg=`) on `centquery.dev` in Cloudflare (zone `eee2d446e7945822d4ab8ef30e8711e2`); all 3 pre-existing TXT records (`google-site-verification`, `zoho-verification`, `v=spf1`) preserved untouched.
   - Published `dev.centquery/mcp` version `0.1.0` to `https://registry.modelcontextprotocol.io` via `mcp-publisher login dns` + `mcp-publisher publish`.
-  - Ed25519 signing key stored locally outside Git at `~/.config/centquery-mcp-registry/dev.centquery.ed25519.pem` (`0o600`); **back up to the CentQuery Bitwarden organization**.
+  - Ed25519 signing key stored locally outside Git at `~/.config/centquery-mcp-registry/dev.centquery.ed25519.pem` (`0o600`) and backed up to the CentQuery Bitwarden organization (2026-12-05).
+  - **Glama:** Verified live at `https://glama.ai/mcp/servers/CentQuery/centquery-mcp` (all 5 tools + `npx -y @centquery/mcp@0.1.0`; currently unclaimed).
+  - **x402scan:** Verified and refreshed at `https://www.x402scan.com/server/f8be98e6-3689-40cc-af7f-5f183c8ed214`. Server description updated to GDP + Treasury, but `api.centquery.dev` OpenAPI discovery currently registers 1 resource (`GET /functions/v1/gdp-paid/release`) and warns to add `info.contact.email`.
 - **Not yet run:**
   - Live `centquery_inspect_gdp_offer` / `centquery_inspect_treasury_offer` calls.
 
 ## 4. Next Distribution Steps
 
-1. **Bitwarden:** Back up `~/.config/centquery-mcp-registry/dev.centquery.ed25519.pem` (Ed25519 key for `dev.centquery/mcp`) into the CentQuery Bitwarden organization.
-2. **x402scan & Glama:** Submit/verify listings pointing to `CentQuery/centquery-mcp`, `@centquery/mcp@0.1.0`, and `dev.centquery/mcp`.
-3. **Website sync (`CentQuery/CentQuery` branch `feat/site-marketplace-bridge-ux`):** Already updated `#mcp-setup` and `#agents` snippets to `npx -y @centquery/mcp@0.1.0`.
-4. **Coinbase Bazaar (coordinate with Tomás):** `.well-known/x402.json` and `openapi.json` are not sufficient alone; requires `extensions.bazaar` (`declareDiscoveryExtension()`) in the `402` response + at least 1 settled CDP Facilitator payment.
+1. **60s demo & outreach campaign:** Target 50 external MCP installs, 10 user conversations, 5 external buyers, 2 repeat buyers (€0 budget).
+2. **Coordinate with Tomás (`api.centquery.dev`):**
+   - Check why `api.centquery.dev` OpenAPI discovery only exposes `gdp-paid/release` (missing `us-treasury-paid/release`) and add `info.contact.email` so x402scan verifies ownership and indexes both endpoints.
+   - Add `extensions.bazaar` (`declareDiscoveryExtension()`) in `402` responses for Coinbase Bazaar indexing.
+3. **Website sync (`CentQuery/CentQuery` branch `feat/site-marketplace-bridge-ux`):** Ready for Tomás to review/merge (`#mcp-setup` and `#agents` updated to `npx -y @centquery/mcp@0.1.0`).
+4. *(Optional)* Claim `https://glama.ai/mcp/servers/CentQuery/centquery-mcp` on Glama.
