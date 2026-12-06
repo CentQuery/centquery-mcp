@@ -37,21 +37,20 @@ Last updated: 2026-12-04. Public repository (`CentQuery/centquery-mcp`).
   - Published `dev.centquery/mcp` version `0.1.0` to `https://registry.modelcontextprotocol.io` via `mcp-publisher login dns` + `mcp-publisher publish`.
   - Ed25519 signing key stored locally outside Git at `~/.config/centquery-mcp-registry/dev.centquery.ed25519.pem` (`0o600`) and backed up to the CentQuery Bitwarden organization (2026-12-05).
   - **Glama:** Verified live at `https://glama.ai/mcp/servers/CentQuery/centquery-mcp` (all 5 tools + `npx -y @centquery/mcp@0.1.0`; currently unclaimed).
-  - **x402scan:** Verified and refreshed at `https://www.x402scan.com/server/f8be98e6-3689-40cc-af7f-5f183c8ed214`. Server description updated to GDP + Treasury, but `api.centquery.dev` OpenAPI discovery currently registers 1 resource (`GET /functions/v1/gdp-paid/release`) and warns to add `info.contact.email`.
-  - **Gateway OpenAPI & Bazaar audit (`CentQuery/CentQuery` PR #154, branch `feat/gateway-openapi-treasury-discovery`):**
-    - Confirmed live deployed Worker (`centquery-gateway-lab`, version `59fc246d-958f-4f82-a739-fcdfbbbc49aa`, deployment `833f3546-98dc-49b3-8529-f1ffcc0627e3`, `2026-11-27T16:06:53Z`) already has both `CENTQUERY_GDP_MAINNET_ENABLED` and `CENTQUERY_US_TREASURY_MAINNET_ENABLED` bindings.
-    - Audited `supabase/functions/gdp-paid/handler.ts` and `supabase/functions/_shared/paid-release/handler.ts` (serving `us-treasury-paid`): both **already** register `bazaarResourceServerExtension` and `declareDiscoveryExtension()` from `@x402/extensions/bazaar` (Bazaar kept separate from this PR).
-    - Draft PR opened: `https://github.com/CentQuery/CentQuery/pull/154` (`feat/gateway-openapi-treasury-discovery` -> `feat/treasury-commercial-data-qa-20261126`), modifying ONLY `gateway/discovery.mjs` + `gateway/discovery.test.mjs` to expose `us-treasury-paid/release` (`0.02 USDC`) alongside `gdp-paid/release` (`0.01 USDC`) and `info.contact.email: "founders@centquery.dev"`.
-    - Offline verification: `node --test gateway/*.test.mjs` **50/50 PASS**; `wrangler deploy --config wrangler.toml --dry-run` **PASS** (`28.39 KiB` / `7.44 KiB` gzip; zero live deployment performed).
+  - **x402scan:** Verified and refreshed on 2026-12-06 at `https://www.x402scan.com/server/f8be98e6-3689-40cc-af7f-5f183c8ed214` after PR #154 deployment. Now indexes **2 of 2 resources**: `GET /functions/v1/gdp-paid/release` (`$0.01`) and `GET /functions/v1/us-treasury-paid/release` (`$0.02`).
+  - **Gateway OpenAPI & Bazaar audit (`CentQuery/CentQuery` PR #154, merged into `feat/treasury-commercial-data-qa-20261126`):**
+    - PR #154 (`https://github.com/CentQuery/CentQuery/pull/154`) marked ready, merged (`41764ed`), and deployed to Cloudflare Worker `centquery-gateway-lab` on 2026-12-06:
+      - New version ID: `064e627e-6f96-4f0c-a312-595bdc7db0b7` (10/10 bindings preserved: 7 `secret_text` + 3 `ratelimit`), deployment ID `011cb903-ba66-45d3-912a-2ae5ce06bc20` (rollback target: `59fc246d-958f-4f82-a739-fcdfbbbc49aa`).
+    - Unsigned HTTP smoke checks on `https://api.centquery.dev` (zero signing/payments): `/health` `200`, `/.well-known/x402` `200` (both resources), `/openapi.json` `200` (GDP `0.01`, Treasury `0.02`, `founders@centquery.dev`), unsigned GDP `402`, unsigned Treasury `402`.
+    - Audited `supabase/functions/gdp-paid/handler.ts` and `supabase/functions/_shared/paid-release/handler.ts`: both **already** register `bazaarResourceServerExtension` and `declareDiscoveryExtension()` from `@x402/extensions/bazaar` (Bazaar kept separate).
 - **Not yet run:**
   - Live `centquery_inspect_gdp_offer` / `centquery_inspect_treasury_offer` calls.
 
 ## 4. Next Distribution Steps
 
 1. **60s demo & outreach campaign:** Target 50 external MCP installs, 10 user conversations, 5 external buyers, 2 repeat buyers (€0 budget). Track metrics using existing endpoints (`https://api.npmjs.org/downloads/point/last-week/@centquery/mcp`, x402scan server page, and existing gateway/Supabase buyer counts — no new dashboard).
-2. **Core follow-up (`CentQuery/CentQuery`): either co-founder may authorize and execute; coordinate overlapping work, no mandatory second-founder approval.**
+2. **Core follow-up (`CentQuery/CentQuery`):**
    - Review/merge `feat/site-marketplace-bridge-ux` (site UX + `npx -y @centquery/mcp@0.1.0`).
-   - Review, mark ready, merge as appropriate and deploy Draft PR #154 after applicable technical checks and founder authorization (`https://github.com/CentQuery/CentQuery/pull/154`), then refresh x402scan so both GDP (`$0.01`) and Treasury (`$0.02`) appear.
    - Bazaar remains separate (already wired in Edge Function handlers; triggers automatically after a settled CDP Facilitator payment).
 3. *(Optional)* Claim `https://glama.ai/mcp/servers/CentQuery/centquery-mcp` on Glama.
 
