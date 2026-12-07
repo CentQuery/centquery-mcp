@@ -1,6 +1,6 @@
 # CentQuery MCP — Project Context / Source of Truth
 
-Last updated: 2026-12-04. Public repository (`CentQuery/centquery-mcp`).
+Last updated: 2026-12-07. Public repository (`CentQuery/centquery-mcp`).
 
 ## 1. Purpose & Ownership
 
@@ -43,6 +43,11 @@ Last updated: 2026-12-04. Public repository (`CentQuery/centquery-mcp`).
       - New version ID: `064e627e-6f96-4f0c-a312-595bdc7db0b7` (10/10 bindings preserved: 7 `secret_text` + 3 `ratelimit`), deployment ID `011cb903-ba66-45d3-912a-2ae5ce06bc20` (rollback target: `59fc246d-958f-4f82-a739-fcdfbbbc49aa`).
     - Unsigned HTTP smoke checks on `https://api.centquery.dev` (zero signing/payments): `/health` `200`, `/.well-known/x402` `200` (both resources), `/openapi.json` `200` (GDP `0.01`, Treasury `0.02`, `founders@centquery.dev`), unsigned GDP `402`, unsigned Treasury `402`.
     - Audited `supabase/functions/gdp-paid/handler.ts` and `supabase/functions/_shared/paid-release/handler.ts`: both **already** register `bazaarResourceServerExtension` and `declareDiscoveryExtension()` from `@x402/extensions/bazaar` (Bazaar kept separate).
+  - **Live ecosystem & `centquery.dev` <-> `marketplace.centquery.dev` bridge (2026-12-07):**
+    - `https://marketplace.centquery.dev/health` verified live (`HTTP 200`, `mode: "commercial_candidate"`, `paymentSubmissionConfigured: true`, `pilotOnly: false`, release `b51d78ef82c131c7ee0dba8bb15c282a5ef8a2a7`).
+    - `https://marketplace.centquery.dev/api/v1/commercial/catalog` verified live (`paymentSubmissionEnabled: true`, 1 dataset listed: *Historical Monthly Top 10 Equity Rankings (2009–2024)*, `0.05 USDC`, CSV, Base mainnet, `platformBps: 500`).
+    - `https://api.centquery.dev/.well-known/x402` now advertises 4 live Direct API resources: `gdp-paid/release`, `us-treasury-paid/release`, `eurostat-olives-paid/release`, and `eurostat-olive-climate-paid/release`.
+    - Merged `CentQuery/CentQuery` PR #158 (`feat/site-marketplace-bridge-ux` -> `feat/centquery-site-mvp`): added `Marketplace ↗` nav link across all 11 HTML pages, `#marketplace` commercial beta section (95/5 split, Base mainnet), `#agents` + `/docs/#mcp-setup` for `npx -y @centquery/mcp@0.1.0`, and static terminal switcher (41/41 tests PASS, 31 allowlisted assets built).
 - **Not yet run:**
   - Live `centquery_inspect_gdp_offer` / `centquery_inspect_treasury_offer` calls.
 
@@ -50,7 +55,7 @@ Last updated: 2026-12-04. Public repository (`CentQuery/centquery-mcp`).
 
 1. **60s demo & outreach campaign:** Target 50 external MCP installs, 10 user conversations, 5 external buyers, 2 repeat buyers (€0 budget). Track metrics using existing endpoints (`https://api.npmjs.org/downloads/point/last-week/@centquery/mcp`, x402scan server page, and existing gateway/Supabase buyer counts — no new dashboard).
 2. **Core follow-up (`CentQuery/CentQuery`):**
-   - Review/merge `feat/site-marketplace-bridge-ux` (site UX + `npx -y @centquery/mcp@0.1.0`).
+   - `feat/site-marketplace-bridge-ux` merged via PR #158 into `feat/centquery-site-mvp`.
    - Bazaar remains separate (already wired in Edge Function handlers; triggers automatically after a settled CDP Facilitator payment).
 3. *(Optional)* Claim `https://glama.ai/mcp/servers/CentQuery/centquery-mcp` on Glama.
 
