@@ -47,7 +47,11 @@ Last updated: 2026-12-07. Public repository (`CentQuery/centquery-mcp`).
     - `https://marketplace.centquery.dev/health` verified live (`HTTP 200`, `mode: "commercial_candidate"`, `paymentSubmissionConfigured: true`, `pilotOnly: false`, release `b51d78ef82c131c7ee0dba8bb15c282a5ef8a2a7`).
     - `https://marketplace.centquery.dev/api/v1/commercial/catalog` verified live (`paymentSubmissionEnabled: true`, 1 dataset listed: *Historical Monthly Top 10 Equity Rankings (2009–2024)*, `0.05 USDC`, CSV, Base mainnet, `platformBps: 500`).
     - `https://api.centquery.dev/.well-known/x402` now advertises 4 live Direct API resources: `gdp-paid/release`, `us-treasury-paid/release`, `eurostat-olives-paid/release`, and `eurostat-olive-climate-paid/release`.
-    - Merged `CentQuery/CentQuery` PR #158 (`feat/site-marketplace-bridge-ux` -> `feat/centquery-site-mvp`): added `Marketplace ↗` nav link across all 11 HTML pages, `#marketplace` commercial beta section (95/5 split, Base mainnet), `#agents` + `/docs/#mcp-setup` for `npx -y @centquery/mcp@0.1.0`, and static terminal switcher (41/41 tests PASS, 31 allowlisted assets built).
+    - Merged `CentQuery/CentQuery` PR #158 (`feat/site-marketplace-bridge-ux` -> `feat/centquery-site-mvp`): added `Marketplace ↗` nav link across all 11 HTML pages, `#marketplace` commercial beta section (95/5 split, Base mainnet), `#agents` + `/docs/#mcp-setup` for `npx -y @centquery/mcp@0.1.0`, and static terminal switcher.
+    - Merged `CentQuery/CentQuery` PR #159 (`feat/site-full-audit-fixes` -> `feat/centquery-site-mvp`) & deployed `https://736ae973.centquery-site.pages.dev` (`centquery.dev`):
+      - Added missing 4th pricing card (Eurostat × NASA Olive Climate `0.02 USDC`) and updated all stale 2/3 product counts to 4 across `/`, `/pricing/`, `/docs/`, `/docs/buy-gdp/`.
+      - Fixed mobile 375px header nav (all 5 links visible) & horizontal overflow, standardized canonical 5-link header, `.header-action`, canonical footer nav, and internal (`→`) vs external (`↗`) arrows across all 11 HTML pages.
+      - Fixed product detail single-column hero layout, pointed primary product CTAs to `/docs/buy-gdp/` (keeping `Inspect live 402 (free)` secondary), fixed Treasury `2026` year display in `/products/`, and fixed `/data/` button hierarchy (42/42 tests PASS, 31 allowlisted assets built).
 - **Not yet run:**
   - Live `centquery_inspect_gdp_offer` / `centquery_inspect_treasury_offer` calls.
 
