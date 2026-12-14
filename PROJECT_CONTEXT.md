@@ -63,6 +63,8 @@ Last updated: 2026-12-14. Public repository (`CentQuery/centquery-mcp`).
 - Official publisher validated packaged server.json, existing DNS identity authenticated, and operator terminal confirmed successful publication of `dev.centquery/mcp@0.1.1` to the official registry. No DNS changes or new credentials. No private key recorded here.
 - Public registry readback and Glama refresh are not independently confirmed: direct web requests unavailable in this session. Next verify public registry response, installed npm smoke and Glama listing/version; then audit directory scoring criteria. No payment, deployment or infrastructure change. Prior v0.1.0 results above are historical.
 
+- Glama ownership setup: add root `glama.json` with verified GitHub administrator `Tomashcv` following the organization claim dialog. Vasco's GitHub handle must be independently confirmed before adding it. Claim completion and repository sync remain unverified. No package or runtime changes.
+
 ## 4. Next Distribution Steps
 
 1. **60s demo & outreach campaign:** Target 50 external MCP installs, 10 user conversations, 5 external buyers, 2 repeat buyers (€0 budget). Track metrics using existing endpoints (`https://api.npmjs.org/downloads/point/last-week/@centquery/mcp`, x402scan server page, and existing gateway/Supabase buyer counts — no new dashboard).
