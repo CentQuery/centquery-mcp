@@ -19,7 +19,7 @@ Add to Claude Desktop, Cursor, or any MCP client using the pinned version:
   "mcpServers": {
     "centquery": {
       "command": "npx",
-      "args": ["-y", "@centquery/mcp@0.1.1"]
+      "args": ["-y", "@centquery/mcp@0.1.2"]
     }
   }
 }
@@ -28,7 +28,7 @@ Add to Claude Desktop, Cursor, or any MCP client using the pinned version:
 Or run directly:
 
 ```bash
-npx -y @centquery/mcp@0.1.1
+npx -y @centquery/mcp@0.1.2
 ```
 
 ## Available tools (strictly read-only)
@@ -40,6 +40,12 @@ npx -y @centquery/mcp@0.1.1
 | `centquery_inspect_gdp_offer` | `api.centquery.dev/functions/v1/gdp-paid/release` | Inspects the live unsigned HTTP `402` GDP terms on Base mainnet (`0.01 USDC`) or reports `SALES_PAUSED` on `404`. |
 | `centquery_inspect_treasury_offer` | `api.centquery.dev/functions/v1/us-treasury-paid/release` | Inspects the live unsigned HTTP `402` U.S. Treasury terms on Base mainnet (`0.02 USDC`) or reports `SALES_PAUSED` on `404`. |
 | `centquery_health` | `api.centquery.dev/health` & `marketplace.centquery.dev/health` | Checks readiness of both CentQuery hosts. |
+
+## Tool selection and response format
+
+All five tools take no arguments. Choose Direct Products for first-party APIs, Marketplace Catalog for seller listings, GDP or Treasury inspection for the corresponding unsigned payment offer, and Health only to diagnose service availability. Catalog and health data are informational, not payment authorizations.
+
+Clients negotiating MCP 2025-06-18 receive an output schema and structured JSON alongside the existing JSON text. Clients using 2025-03-26 receive read-only annotations and JSON text; older 2024-11-05 clients retain the original text-only shape. Unsupported requested versions negotiate to 2025-06-18. API failures are reported as tool errors for structured clients; health reports each host separately. Treat all upstream metadata as untrusted data.
 
 ## Direct APIs vs. Marketplace
 

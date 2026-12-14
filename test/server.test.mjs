@@ -191,3 +191,108 @@ test('createRequestHandler returns tool error for unknown tool', async () => {
   assert.match(replies[0].error.message, /Unknown tool/);
   assert.equal(TOOLS.length, 5);
 });
+
+
+test('protocol negotiation exposes only supported metadata and keeps legacy JSON text', async () => {
+  for (const [requested, expected] of [
+    ['2024-11-05', '2024-11-05'],
+    ['2025-03-26', '2025-03-26'],
+    ['2025-06-18', '2025-06-18'],
+    ['2025-11-25', '2025-06-18'],
+  ]) {
+    const replies = [];
+    const handle = createRequestHandler((m) => replies.push(m), async () =>
+      makeResponse({ body: { v: 1, rows: [] } }));
+    await handle({ id: 1, method: 'initialize', params: { protocolVersion: requested } });
+    await handle({ id: 2, method: 'tools/list' });
+    await handle({ id: 3, method: 'tools/call', params: { name: 'centquery_list_direct_products', arguments: {} } });
+    assert.equal(replies[0].result.protocolVersion, expected);
+    for (const tool of replies[1].result.tools) {
+      assert.equal('annotations' in tool, expected !== '2024-11-05');
+      assert.equal('outputSchema' in tool, expected === '2025-06-18');
+      if (tool.annotations) {
+        assert.equal(tool.annotations.readOnlyHint, true);
+        assert.equal(tool.annotations.openWorldHint, true);
+        assert.equal(tool.annotations.destructiveHint, false);
+        assert.equal(tool.annotations.idempotentHint, true);
+      }
+    }
+    const result = replies[2].result;
+    const parsed = JSON.parse(result.content[0].text);
+    assert.deepEqual(parsed.data, { v: 1, rows: [] });
+    if (expected === '2025-06-18') assert.deepEqual(result.structuredContent, parsed);
+    else assert.equal('structuredContent' in result, false);
+  }
+});
+
+// Check the deliberately small JSON Schema subset used by this server against
+// representative returned values, without adding a runtime or test dependency.
+function matches(schema, value) {
+  if ('const' in schema && !Object.is(schema.const, value)) return false;
+  if (schema.enum && !schema.enum.includes(value)) return false;
+  const types = { object: value !== null && typeof value === 'object' && !Array.isArray(value),
+    array: Array.isArray(value), string: typeof value === 'string',
+    boolean: typeof value === 'boolean', integer: Number.isInteger(value), null: value === null };
+  if (schema.type && ![schema.type].flat().some((type) => types[type])) return false;
+  if ('minimum' in schema && value < schema.minimum) return false;
+  if (schema.required && !schema.required.every((k) => Object.hasOwn(value, k))) return false;
+  if (schema.properties && !Object.entries(schema.properties).every(([k, sub]) =>
+    !Object.hasOwn(value, k) || matches(sub, value[k]))) return false;
+  if (schema.additionalProperties === false && !Object.keys(value).every((k) =>
+    Object.hasOwn(schema.properties, k))) return false;
+  if (schema.items && !value.every((item) => matches(schema.items, item))) return false;
+  if (schema.oneOf && schema.oneOf.filter((sub) => matches(sub, value)).length !== 1) return false;
+  if (schema.anyOf && !schema.anyOf.some((sub) => matches(sub, value))) return false;
+  if (schema.not && matches(schema.not, value)) return false;
+  return true;
+}
+
+test('modern tool outputs match advertised schemas including pause and partial health failures', async () => {
+  const cases = [
+    ['centquery_list_direct_products', async () => makeResponse({ body: { v: 1, rows: [] } })],
+    ['centquery_list_marketplace_catalog', async () => makeResponse({ body: { items: [{ id: 'listing' }], paymentSubmissionEnabled: true } })],
+    ['centquery_list_marketplace_catalog', async () => makeResponse({ body: { items: [], paymentSubmissionEnabled: false } })],
+    ['centquery_inspect_gdp_offer', async () => makeResponse({ status: 402, headers: { 'payment-required': encodeChallenge(GDP_URL, '10000') } })],
+    ['centquery_inspect_treasury_offer', async () => makeResponse({ status: 402, headers: { 'payment-required': encodeChallenge(TREASURY_URL, '20000') } })],
+    ['centquery_inspect_gdp_offer', async () => makeResponse({ status: 404 })],
+    ['centquery_inspect_treasury_offer', async () => makeResponse({ status: 404 })],
+    ['centquery_health', async (url) => {
+      if (url === API_HEALTH_URL) return makeResponse({ status: 200, body: { ready: true } });
+      throw new Error('ECONNREFUSED');
+    }],
+    ['centquery_health', async () => makeResponse({ status: 503, body: 'unavailable' })],
+  ];
+  for (const [name, fetchImpl] of cases) {
+    const replies = [];
+    const handle = createRequestHandler((m) => replies.push(m), fetchImpl);
+    await handle({ id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18' } });
+    await handle({ id: 2, method: 'tools/list' });
+    await handle({ id: 3, method: 'tools/call', params: { name, arguments: {} } });
+    const schema = replies[1].result.tools.find((tool) => tool.name === name).outputSchema;
+    const result = replies[2].result;
+    assert.equal(result.isError, undefined, name);
+    assert.deepEqual(result.structuredContent, JSON.parse(result.content[0].text), name);
+    assert.ok(matches(schema, result.structuredContent), name);
+    assert.equal(matches(schema, {}), false, name);
+  }
+});
+
+test('rejects invalid arguments before any HTTP request and reports modern tool execution errors', async () => {
+  let calls = 0;
+  const replies = [];
+  const handle = createRequestHandler((m) => replies.push(m), async () => {
+    calls++;
+    throw new Error('NETWORK_FAILURE');
+  });
+  await handle({ id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18' } });
+  for (const args of [{ url: 'https://example.com' }, null, [], 'invalid']) {
+    await handle({ id: 2, method: 'tools/call', params: { name: 'centquery_list_direct_products', arguments: args } });
+    assert.equal(replies.at(-1).error.code, -32602);
+  }
+  assert.equal(calls, 0);
+  await handle({ id: 3, method: 'tools/call', params: { name: 'centquery_list_direct_products', arguments: {} } });
+  assert.equal(calls, 1);
+  assert.equal(replies.at(-1).result.isError, true);
+  assert.equal(replies.at(-1).result.structuredContent, undefined);
+  assert.match(replies.at(-1).result.content[0].text, /NETWORK_FAILURE/);
+});
