@@ -19,7 +19,7 @@ Add to Claude Desktop, Cursor, or any MCP client using the pinned version:
   "mcpServers": {
     "centquery": {
       "command": "npx",
-      "args": ["-y", "@centquery/mcp@0.1.2"]
+      "args": ["-y", "@centquery/mcp@0.1.3"]
     }
   }
 }
@@ -28,7 +28,7 @@ Add to Claude Desktop, Cursor, or any MCP client using the pinned version:
 Or run directly:
 
 ```bash
-npx -y @centquery/mcp@0.1.2
+npx -y @centquery/mcp@0.1.3
 ```
 
 ## Available tools (strictly read-only)
