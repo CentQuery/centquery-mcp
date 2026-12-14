@@ -65,6 +65,12 @@ Last updated: 2026-12-14. Public repository (`CentQuery/centquery-mcp`).
 
 - Glama ownership setup: add root `glama.json` with verified GitHub administrator `Tomashcv` following the organization claim dialog. Vasco's GitHub handle must be independently confirmed before adding it. Claim completion and repository sync remain unverified. No package or runtime changes.
 
+## Glama evaluation and 0.1.2 candidate (2026-12-14)
+
+- Operator evidence: verified author, updated listing, synchronized repository, successful Glama build `01a2763d-0680-71eb-9e69-927b8ae904b1` at commit `ef3d7832bf6baa94e3d35f01111c04fec8c339f3` (16.7 seconds, Node 24, 8/8 offline tests, initialize and tools/list with all five tools). First Glama release 0.1.1 published; Discovery Score 33% to 67%; TDQS average 3.5/5, Marketplace 3.1, Health 3.2, Direct Products 3.4, GDP 3.6, Treasury 4.2. These are operator screenshots, not independent tool-call verification. Remaining usage/related-server signals and maintenance rating B are not artificially manipulated.
+- Candidate 0.1.2: improved tool descriptions and usage routing; read-only/open-world annotations; response schemas and matching structuredContent for MCP 2025-06-18; negotiation preserves text-only 2024-11-05 clients and annotations for 2025-03-26. Invalid arguments rejected before fetch. Modern execution errors returned with isError; existing legacy error behavior retained. Existing HTTP allowlist, response/time bounds, pinned x402 checks, five tools and zero runtime dependencies unchanged. No external API or payment mutations. Upstream variable payload fields deliberately remain flexible rather than inventing a contract.
+- New offline tests cover negotiation, actual response/schema parity, partial health, paused offers, errors and invalid inputs. Candidate tests and pack have not yet been executed; verify on local host, then Glama build and actual TDQS reevaluation before claiming improvement. No npm/registry/Glama 0.1.2 release performed. Published baseline remains 0.1.1. Goal >=4.5/5 is aspirational, not a measured result.
+
 ## 4. Next Distribution Steps
 
 1. **60s demo & outreach campaign:** Target 50 external MCP installs, 10 user conversations, 5 external buyers, 2 repeat buyers (€0 budget). Track metrics using existing endpoints (`https://api.npmjs.org/downloads/point/last-week/@centquery/mcp`, x402scan server page, and existing gateway/Supabase buyer counts — no new dashboard).
