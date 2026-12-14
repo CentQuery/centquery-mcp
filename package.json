@@ -1,6 +1,6 @@
 {
   "name": "@centquery/mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "mcpName": "dev.centquery/mcp",
   "description": "Official read-only MCP server for CentQuery Direct APIs and Marketplace catalog discovery.",
   "type": "module",
@@ -15,7 +15,9 @@
     "src/",
     "README.md",
     "LICENSE",
-    "server.json"
+    "server.json",
+    "SECURITY.md",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=20"

@@ -4,11 +4,11 @@ Last updated: 2026-12-14. Public repository (`CentQuery/centquery-mcp`).
 
 ## 1. Purpose & Ownership
 
-- **Package:** `@centquery/mcp` (`mcpName: dev.centquery/mcp`, published version `0.1.1`).
+- **Package:** `@centquery/mcp` (`mcpName: dev.centquery/mcp`, published version `0.1.2`).
 - **Workstream lead:** Vasco (distribution, website, docs, MCP, npm, agent directories, buyer acquisition), running in parallel with Tomás (Marketplace commercial beta). Both are equal co-founders; workstreams are coordination only, not permission boundaries. Either founder may independently authorize work under AGENTS.md.
 - **Scope:** Strictly read-only stdio MCP server for discovering CentQuery Direct APIs (`centquery.dev`, `api.centquery.dev`) and the public Marketplace catalog (`marketplace.centquery.dev`). No wallets, no signing, no payments, no new cloud infrastructure, $0 cost.
 
-## 2. Current Implementation (`v0.1.1`; same five read-only tools)
+## 2. Current Implementation (published `v0.1.2`; same five read-only tools)
 
 - `bin/centquery-mcp.mjs` — CLI entrypoint (`centquery-mcp`).
 - `src/server.mjs` — Zero-dependency MCP server exposing 5 read-only tools:
@@ -70,6 +70,13 @@ Last updated: 2026-12-14. Public repository (`CentQuery/centquery-mcp`).
 - Operator evidence: verified author, updated listing, synchronized repository, successful Glama build `01a2763d-0680-71eb-9e69-927b8ae904b1` at commit `ef3d7832bf6baa94e3d35f01111c04fec8c339f3` (16.7 seconds, Node 24, 8/8 offline tests, initialize and tools/list with all five tools). First Glama release 0.1.1 published; Discovery Score 33% to 67%; TDQS average 3.5/5, Marketplace 3.1, Health 3.2, Direct Products 3.4, GDP 3.6, Treasury 4.2. These are operator screenshots, not independent tool-call verification. Remaining usage/related-server signals and maintenance rating B are not artificially manipulated.
 - Candidate 0.1.2: improved tool descriptions and usage routing; read-only/open-world annotations; response schemas and matching structuredContent for MCP 2025-06-18; negotiation preserves text-only 2024-11-05 clients and annotations for 2025-03-26. Invalid arguments rejected before fetch. Modern execution errors returned with isError; existing legacy error behavior retained. Existing HTTP allowlist, response/time bounds, pinned x402 checks, five tools and zero runtime dependencies unchanged. No external API or payment mutations. Upstream variable payload fields deliberately remain flexible rather than inventing a contract.
 - New offline tests cover negotiation, actual response/schema parity, partial health, paused offers, errors and invalid inputs. Candidate tests and pack have not yet been executed; verify on local host, then Glama build and actual TDQS reevaluation before claiming improvement. No npm/registry/Glama 0.1.2 release performed. Published baseline remains 0.1.1. Goal >=4.5/5 is aspirational, not a measured result.
+
+## 0.1.2 release results and 0.1.3 security release candidate (2026-12-14)
+
+- PR #5 merged to main f2363e3ddb4aa4bb5419ec82c3ec8d4368f2c5de, exact validated tree 54b6f6271aecfe104710f5059bc4c254732b41c5. Operator evidence: 11/11 offline tests, six-file pack and extracted negotiation smoke for all three protocol versions, SHA-256 609cfe6e902f02613237a58675109b879a107b1478ecce0228fcfea6e15bcc0d. npm public readback integrity matched; official registry publication confirmed by operator. Glama 0.1.2 release screenshots: 92% Discovery, 4.7/5 TDQS, all five A, active usage. VerifyMCP 66/100, tool coverage/safety 100, supply chain 50 (malware scan unavailable), provenance 45 (no attestation), schema 85, stability 30, capabilities 60. No evidence of malware detection. No paid boost.
+- Operator live package smoke: 5/5 tool responses; seven Marketplace listings, checkout enabled, GDP/Treasury returned SALES_PAUSED initially. Subsequent operator HTTP probe confirms all four Core offers HTTP 402 after Core reopen; no signed payment or settlement verified. No changes to Core or Marketplace in this task.
+- Operator npm screenshot shows OIDC trusted publisher pending validation, CentQuery/centquery-mcp, publish.yml, npm-release, both direct and staged permissions. Deadline 2026-12-16 22:47 UTC. Recommend restricting to stage-only and main-only GitHub environment; operator must verify settings. No long-lived npm token.
+- Candidate 0.1.3 adds SECURITY.md and CHANGELOG.md to package, offline CI (Node 20/22/24), main-only manual staging workflow using pinned official Actions and npm 11.15.0, packed-artifact allowlist and stdio compatibility check. Requires explicit npm 2FA approval after staging. No changes to tool definitions or implementation except server version; no dependencies, signing, wallet or payment behavior changes. Candidate not tested, merged, staged or published. GitHub environment and private vulnerability reporting require operator configuration. Confirm actual provenance after approval; do not claim a score improvement or retroactive attestation for 0.1.2.
 
 ## 4. Next Distribution Steps
 
