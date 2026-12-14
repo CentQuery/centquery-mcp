@@ -219,7 +219,7 @@ export function createRequestHandler(send, fetchImpl = fetch) {
           result: {
             protocolVersion: '2024-11-05',
             capabilities: { tools: {} },
-            serverInfo: { name: 'centquery-mcp', version: '0.1.0' },
+            serverInfo: { name: 'centquery-mcp', version: '0.1.1' },
           },
         });
       } else if (req.method === 'ping') {
