@@ -78,6 +78,11 @@ test('stdio binary handles initialize, ping, tools/list, and invalid inputs offl
   const lines = res.stdout.trim().split('\n').map((l) => JSON.parse(l));
   assert.equal(lines.length, 5);
   assert.equal(lines[0].result.serverInfo.name, 'centquery-mcp');
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  const manifest = JSON.parse(readFileSync(new URL('../server.json', import.meta.url), 'utf8'));
+  assert.equal(lines[0].result.serverInfo.version, pkg.version);
+  assert.equal(manifest.version, pkg.version);
+  assert.equal(manifest.packages[0].version, pkg.version);
   assert.deepEqual(lines[1].result, {});
   assert.deepEqual(lines[2].result.tools.map((t) => t.name), [
     'centquery_list_direct_products',
