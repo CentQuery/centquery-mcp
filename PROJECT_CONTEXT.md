@@ -1,6 +1,6 @@
 # CentQuery MCP — Project Context / Source of Truth
 
-Last updated: 2026-12-07. Public repository (`CentQuery/centquery-mcp`).
+Last updated: 2026-12-14. Public repository (`CentQuery/centquery-mcp`).
 
 ## 1. Purpose & Ownership
 
@@ -54,6 +54,12 @@ Last updated: 2026-12-07. Public repository (`CentQuery/centquery-mcp`).
       - Fixed product detail single-column hero layout, pointed primary product CTAs to `/docs/buy-gdp/` (keeping `Inspect live 402 (free)` secondary), fixed Treasury `2026` year display in `/products/`, and fixed `/data/` button hierarchy (42/42 tests PASS, 31 allowlisted assets built).
 - **Not yet run:**
   - Live `centquery_inspect_gdp_offer` / `centquery_inspect_treasury_offer` calls.
+
+## Current documentation handoff (2026-12-14)
+
+- Corrected the public README's obsolete statement that Marketplace checkout is always disabled. The package remains strictly read-only; documented external wallet authentication, commercial order creation, unsigned x402 inspection, authorized external payment and reconciliation/recovery. The live catalog flag and wallet eligibility remain authoritative, not a hardcoded availability claim.
+- Source checked against MCP main `baf9152f3cbb2c4389943f40ba35d58637c6aa2d` and Marketplace commercial release source `73f04a5e5a9208590eda5fe7b55e592b555033e5` (`src/routes/auth.ts`, `src/auth/wallet-auth.ts`, `src/routes/commercial-checkout.ts`, `src/routes/commercial-seller.ts`, `src/commercial-worker.ts`). Public Glama search snapshot still showed the obsolete README. No new live login, payment, checkout, or runtime verification was performed; public health/catalog fetch unavailable in the current environment.
+- Documentation-only change; package version, tool schemas, executable code and security boundaries unchanged. Existing test/pack results below are historical, not rerun here. Before publishing updated README to npm, prepare a new patch release, align package.json/server.json/serverInfo versions, test and inspect the actual npm pack, then publish the exact verified tarball with authorized npm credentials. Update the official MCP Registry and verify Glama refresh separately. Do not claim external index refresh until checked.
 
 ## 4. Next Distribution Steps
 
