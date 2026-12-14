@@ -4,11 +4,11 @@ Last updated: 2026-12-14. Public repository (`CentQuery/centquery-mcp`).
 
 ## 1. Purpose & Ownership
 
-- **Package:** `@centquery/mcp` (`mcpName: dev.centquery/mcp`, version `0.1.0`).
+- **Package:** `@centquery/mcp` (`mcpName: dev.centquery/mcp`, published version `0.1.1`).
 - **Workstream lead:** Vasco (distribution, website, docs, MCP, npm, agent directories, buyer acquisition), running in parallel with Tomás (Marketplace commercial beta). Both are equal co-founders; workstreams are coordination only, not permission boundaries. Either founder may independently authorize work under AGENTS.md.
 - **Scope:** Strictly read-only stdio MCP server for discovering CentQuery Direct APIs (`centquery.dev`, `api.centquery.dev`) and the public Marketplace catalog (`marketplace.centquery.dev`). No wallets, no signing, no payments, no new cloud infrastructure, $0 cost.
 
-## 2. Current Implementation (`v0.1.0`)
+## 2. Current Implementation (`v0.1.1`; same five read-only tools)
 
 - `bin/centquery-mcp.mjs` — CLI entrypoint (`centquery-mcp`).
 - `src/server.mjs` — Zero-dependency MCP server exposing 5 read-only tools:
@@ -55,13 +55,13 @@ Last updated: 2026-12-14. Public repository (`CentQuery/centquery-mcp`).
 - **Not yet run:**
   - Live `centquery_inspect_gdp_offer` / `centquery_inspect_treasury_offer` calls.
 
-## Current documentation handoff (2026-12-14)
+## Current documentation and release handoff (2026-12-14)
 
-- Documentation merged in PR #1 (`ef81ccd557147ac27352c414d04370dd1a93578f`). Patch release candidate 0.1.1 prepared: aligned npm package, registry manifest, runtime version and pinned README examples; added version consistency assertions to existing offline stdio test. No functional runtime changes. Candidate is not published; test and packed-artifact inspection required on an authorized local host. Confirm version is unused in npm before publishing. Keep 0.1.0 as historical published baseline until actual publication is verified.
-
-- Corrected the public README's obsolete statement that Marketplace checkout is always disabled. The package remains strictly read-only; documented external wallet authentication, commercial order creation, unsigned x402 inspection, authorized external payment and reconciliation/recovery. The live catalog flag and wallet eligibility remain authoritative, not a hardcoded availability claim.
-- Source checked against MCP main `baf9152f3cbb2c4389943f40ba35d58637c6aa2d` and Marketplace commercial release source `73f04a5e5a9208590eda5fe7b55e592b555033e5` (`src/routes/auth.ts`, `src/auth/wallet-auth.ts`, `src/routes/commercial-checkout.ts`, `src/routes/commercial-seller.ts`, `src/commercial-worker.ts`). Public Glama search snapshot still showed the obsolete README. No new live login, payment, checkout, or runtime verification was performed; public health/catalog fetch unavailable in the current environment.
-- Documentation-only change; package version, tool schemas, executable code and security boundaries unchanged. Existing test/pack results below are historical, not rerun here. Before publishing updated README to npm, prepare a new patch release, align package.json/server.json/serverInfo versions, test and inspect the actual npm pack, then publish the exact verified tarball with authorized npm credentials. Update the official MCP Registry and verify Glama refresh separately. Do not claim external index refresh until checked.
+- PR #1 (main `ef81ccd557147ac27352c414d04370dd1a93578f`) corrected the obsolete checkout-disabled README. The MCP remains read-only, with commercial wallet authentication, orders, x402 authorization and recovery documented as separate API operations. Marketplace source reviewed at `73f04a5e5a9208590eda5fe7b55e592b555033e5`; no new live payment or login tests.
+- PR #2 merged into main `d370d64c5a34ac04088f5113ba735d51e4c0b0e8`, exact tree `4e59888cd76123219bcd6fb5ddc0e89f088de988` matching validated candidate `541f4cf91dc3ecd2559ad2640df10b8346c198d3`. Patch aligns version metadata and README; no tool behavior, permissions or dependency changes.
+- Local operator evidence: Node 22.23.0, npm 10.9.8; 8/8 offline tests passed, exact six-file npm pack allowlist and extracted stdio initialize/tools/list passed. Tarball SHA-256 `295b14c259e4e04c83717951cd424f8ec4189d7738475a6556ffb598ed6c9521`. npm publish succeeded with 2FA; public npm view returned 0.1.1 and local-vs-remote SHA-512 comparison passed. SHA-512 integrity `sha512-TPppoeKkfxyoMHBNY2wbJottUgiJ4fizYfO0jzVnjiQ5L8OYsXOR4IkK9OuYM9oPQPGrRpTkOQfwNWSj+wpUNw==`.
+- Official publisher validated packaged server.json, existing DNS identity authenticated, and operator terminal confirmed successful publication of `dev.centquery/mcp@0.1.1` to the official registry. No DNS changes or new credentials. No private key recorded here.
+- Public registry readback and Glama refresh are not independently confirmed: direct web requests unavailable in this session. Next verify public registry response, installed npm smoke and Glama listing/version; then audit directory scoring criteria. No payment, deployment or infrastructure change. Prior v0.1.0 results above are historical.
 
 ## 4. Next Distribution Steps
 
