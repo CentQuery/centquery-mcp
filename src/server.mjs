@@ -80,7 +80,7 @@ endpointHealthSchema.oneOf = [
   { properties: { status: { type: 'null' }, ok: { const: false } }, required: ['error'], not: { required: ['body'] } },
 ];
 
-function tool(name, title, description, outputSchema, inputSchema = objectSchema({})) {
+function tool(name, title, description, outputSchema, inputSchema = { type: 'object', properties: {}, additionalProperties: false }) {
   return {
     name, title, description,
     inputSchema,
@@ -267,7 +267,7 @@ function validArguments(name, args) {
   if (name === 'centquery_get_tool_contract') {
     return isObject(args) && Object.keys(args).length === 2 &&
       Object.hasOwn(args, 'tool_id') && Object.hasOwn(args, 'contract') &&
-      typeof args.tool_id === 'string' && args.tool_id.length <= 100 && TOOL_ID.test(args.tool_id) &&
+      typeof args.tool_id === 'string' && args.tool_id.length <= 100 && TOOL_ID.exec(args.tool_id)?.[0] === args.tool_id &&
       typeof args.contract === 'string' && Object.hasOwn(CONTRACT_FILES, args.contract);
   }
   return args === undefined || (isObject(args) && Object.keys(args).length === 0);
@@ -276,7 +276,7 @@ function validArguments(name, args) {
 function analyticsPaths(id) {
   assert.ok(typeof id === 'string' && id.length <= 100, 'INVALID_TOOL_ID');
   const match = TOOL_ID.exec(id);
-  assert.ok(match, 'INVALID_TOOL_ID');
+  assert.ok(match && match[0] === id, 'INVALID_TOOL_ID');
   const [, slug, version] = match;
   const dir = '/tools/' + slug + '/v' + version + '/';
   return {

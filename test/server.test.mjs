@@ -361,7 +361,7 @@ test('analytics rejects arbitrary URLs, traversal, missing and additional argume
   const handle = createRequestHandler(m => replies.push(m), async () => { calls++; throw Error('unexpected'); });
   const valid = { tool_id: 'tool-forecasting-v1', contract: 'input_schema' };
   for (const args of [undefined, null, {}, [], {...valid, url: 'https://example.com'},
-    {...valid, tool_id: 'tool-../forecasting-v1'}, {...valid, tool_id: 'https://example.com'},
+    {...valid, tool_id: 'tool-../forecasting-v1'}, {...valid, tool_id: 'https://example.com'}, {...valid, tool_id: 'tool-forecasting-v1\n'},
     {...valid, tool_id: 'tool-' + 'a'.repeat(100) + '-v1'}, {...valid, contract: '__proto__'},
     {...valid, contract: '../buyer.json'}]) {
     await handle({ id: 1, method: 'tools/call', params: { name: 'centquery_get_tool_contract', arguments: args } });

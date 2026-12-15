@@ -41,7 +41,6 @@ npx -y @centquery/mcp@0.1.4
 | `centquery_inspect_gdp_offer` | `api.centquery.dev/functions/v1/gdp-paid/release` | Inspects the live unsigned HTTP `402` GDP terms on Base mainnet (`0.01 USDC`) or reports `SALES_PAUSED` on `404`. |
 | `centquery_inspect_treasury_offer` | `api.centquery.dev/functions/v1/us-treasury-paid/release` | Inspects the live unsigned HTTP `402` U.S. Treasury terms on Base mainnet (`0.02 USDC`) or reports `SALES_PAUSED` on `404`. |
 | `centquery_health` | `api.centquery.dev/health` & `marketplace.centquery.dev/health` | Checks readiness of both CentQuery hosts. |
-
 | `centquery_list_analytics_tools` | `api.centquery.dev/tools/catalog.json` | Lists published analytics APIs, prices, limits and contract paths. No arguments. |
 | `centquery_get_tool_contract` | `api.centquery.dev/tools/<slug>/vN/` | Retrieves a selected OpenAPI, input schema, output schema or buyer guide by published tool ID. |
 
