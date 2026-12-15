@@ -78,7 +78,7 @@ jobs:
             const [a,b] = child.stdout.trim().split('\n').map(JSON.parse);
             assert.equal(a.result.serverInfo.version,version);
             assert.equal(a.result.protocolVersion,protocolVersion);
-            assert.equal(b.result.tools.length,5);
+            assert.equal(b.result.tools.length,7);
             for (const tool of b.result.tools) {
               assert.equal('annotations' in tool,protocolVersion!=='2024-11-05');
               assert.equal('outputSchema' in tool,protocolVersion==='2025-06-18');

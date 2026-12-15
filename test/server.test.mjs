@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import {
+  ANALYTICS_CATALOG_URL,
   API_HEALTH_URL,
   DIRECT_PRODUCTS_URL,
   GDP_URL,
@@ -90,6 +91,8 @@ test('stdio binary handles initialize, ping, tools/list, and invalid inputs offl
     'centquery_inspect_gdp_offer',
     'centquery_inspect_treasury_offer',
     'centquery_health',
+    'centquery_list_analytics_tools',
+    'centquery_get_tool_contract',
   ]);
   assert.equal(lines[3].error.code, -32601);
   assert.equal(lines[4].error.code, -32700);
@@ -189,7 +192,7 @@ test('createRequestHandler returns tool error for unknown tool', async () => {
   assert.equal(replies.length, 1);
   assert.equal(replies[0].error.code, -32000);
   assert.match(replies[0].error.message, /Unknown tool/);
-  assert.equal(TOOLS.length, 5);
+  assert.equal(TOOLS.length, 7);
 });
 
 
@@ -295,4 +298,128 @@ test('rejects invalid arguments before any HTTP request and reports modern tool 
   assert.equal(replies.at(-1).result.isError, true);
   assert.equal(replies.at(-1).result.structuredContent, undefined);
   assert.match(replies.at(-1).result.content[0].text, /NETWORK_FAILURE/);
+});
+
+
+const analyticsSlugs = ['dataset-profiler', 'data-quality-inspector', 'time-series-analytics',
+  'economic-comparator', 'cross-dataset-intelligence', 'forecasting'];
+function analyticsEntry(slug, amount = '5000') {
+  const dir = '/tools/' + slug + '/v1/';
+  return { id: 'tool-' + slug + '-v1', title: slug, description: 'Analytics', tool_version: '1.0.0',
+    method: 'POST', url: 'https://api.centquery.dev/functions/v1/tools/' + slug + '/v1',
+    price: { amount_atomic: amount, currency: 'USDC', network: 'eip155:8453' },
+    contracts: { openapi: dir + 'openapi.json', input_schema: dir + 'input.schema.json',
+      output_schema: dir + 'output.schema.json', buyer_guide: dir + 'buyer.json' } };
+}
+const analyticsFixture = (tools = analyticsSlugs.map((s, i) => analyticsEntry(s, i < 4 ? '5000' : '10000'))) =>
+  ({ schema_version: 'centquery.tools.catalog.v1', tools });
+
+test('analytics catalog discovers six tools and future published entries using only bounded GET', async () => {
+  for (const body of [analyticsFixture(), analyticsFixture([]), analyticsFixture([analyticsEntry('future-tool')])]) {
+    const result = await runTool('centquery_list_analytics_tools', async (url, opts) => {
+      assert.equal(url, ANALYTICS_CATALOG_URL);
+      assert.equal(opts.method, 'GET');
+      assert.equal(opts.redirect, 'error');
+      assert.ok(opts.signal instanceof AbortSignal);
+      assert.equal(opts.body, undefined);
+      assert.equal(opts.headers, undefined);
+      return makeResponse({ body });
+    });
+    assert.equal(result.itemCount, body.tools.length);
+    assert.deepEqual(result.tools, body.tools);
+    assert.ok(matches(TOOLS.find(t => t.name === 'centquery_list_analytics_tools').outputSchema, result));
+  }
+});
+
+test('analytics contract fetches four exact contract types from a fixed origin', async () => {
+  const entry = analyticsEntry('forecasting', '10000');
+  const docs = {
+    openapi: { openapi: '3.1.0', paths: { [new URL(entry.url).pathname]: { post: {} } } },
+    input_schema: { $ref: '#/$defs/input', $defs: { input: {} } },
+    output_schema: { $ref: '#/$defs/output', $defs: { output: {} } },
+    buyer_guide: { schema_version: 'centquery.tools.buyer.v1', id: entry.id, preview: false, execution_listed: true },
+  };
+  for (const [contract, document] of Object.entries(docs)) {
+    const seen = [];
+    const result = await runTool('centquery_get_tool_contract', async (url, opts) => {
+      seen.push(url);
+      assert.equal(opts.method, 'GET');
+      assert.equal(opts.redirect, 'error');
+      assert.equal(opts.body, undefined);
+      assert.equal(opts.headers, undefined);
+      return makeResponse({ body: url === ANALYTICS_CATALOG_URL ? analyticsFixture([entry]) : document });
+    }, { tool_id: entry.id, contract });
+    assert.deepEqual(seen, [ANALYTICS_CATALOG_URL, 'https://api.centquery.dev' + entry.contracts[contract]]);
+    assert.deepEqual(result.document, document);
+    assert.ok(matches(TOOLS.find(t => t.name === 'centquery_get_tool_contract').outputSchema, result));
+  }
+});
+
+test('analytics rejects arbitrary URLs, traversal, missing and additional arguments before HTTP', async () => {
+  let calls = 0;
+  const replies = [];
+  const handle = createRequestHandler(m => replies.push(m), async () => { calls++; throw Error('unexpected'); });
+  const valid = { tool_id: 'tool-forecasting-v1', contract: 'input_schema' };
+  for (const args of [undefined, null, {}, [], {...valid, url: 'https://example.com'},
+    {...valid, tool_id: 'tool-../forecasting-v1'}, {...valid, tool_id: 'https://example.com'}, {...valid, tool_id: 'tool-forecasting-v1\n'},
+    {...valid, tool_id: 'tool-' + 'a'.repeat(100) + '-v1'}, {...valid, contract: '__proto__'},
+    {...valid, contract: '../buyer.json'}]) {
+    await handle({ id: 1, method: 'tools/call', params: { name: 'centquery_get_tool_contract', arguments: args } });
+    assert.equal(replies.at(-1).error.code, -32602);
+  }
+  assert.equal(calls, 0);
+  await assert.rejects(runTool('centquery_get_tool_contract', async () => { calls++; }, {}), /INVALID_ARGUMENTS/);
+  assert.equal(calls, 0);
+});
+
+test('analytics fails closed on tampered routes, duplicate IDs, malformed metadata, unavailable and oversized documents', async () => {
+  const entry = analyticsEntry('forecasting');
+  for (const body of [
+    {}, analyticsFixture([entry, entry]),
+    analyticsFixture([{...entry, url: 'https://example.com'}]),
+    analyticsFixture([{...entry, contracts: {...entry.contracts, input_schema: '//example.com/a'}}]),
+    analyticsFixture([{...entry, price: {amount_atomic: 1}}]),
+  ]) {
+    await assert.rejects(runTool('centquery_list_analytics_tools', async () => makeResponse({body})));
+  }
+  const args = {tool_id: entry.id, contract: 'input_schema'};
+  let calls = 0;
+  await assert.rejects(runTool('centquery_get_tool_contract', async () => {
+    calls++; return makeResponse({body: analyticsFixture([])});
+  }, args), /TOOL_NOT_PUBLISHED/);
+  assert.equal(calls, 1);
+  for (const res of [
+    {status: 404}, {body: 'not JSON'}, {body: []},
+    {body: {$ref: '#/$defs/output', $defs: {}}},
+    {body: 'x'.repeat(65_537)},
+  ]) {
+    await assert.rejects(runTool('centquery_get_tool_contract', async url =>
+      makeResponse(url === ANALYTICS_CATALOG_URL ? {body: analyticsFixture([entry])} : res), args));
+  }
+});
+
+test('analytics MCP contract preserves text/structured compatibility across protocols', async () => {
+  const entry = analyticsEntry('forecasting');
+  for (const protocolVersion of ['2024-11-05', '2025-03-26', '2025-06-18']) {
+    const replies = [];
+    const handle = createRequestHandler(m => replies.push(m), async url => makeResponse({
+      body: url === ANALYTICS_CATALOG_URL ? analyticsFixture([entry]) :
+        {$ref: '#/$defs/input', $defs: {input: {}}},
+    }));
+    await handle({id: 1, method: 'initialize', params: {protocolVersion}});
+    await handle({id: 2, method: 'tools/list'});
+    await handle({id: 3, method: 'tools/call', params: {
+      name: 'centquery_get_tool_contract', arguments: {tool_id: entry.id, contract: 'input_schema'},
+    }});
+    const tool = replies[1].result.tools.find(t => t.name === 'centquery_get_tool_contract');
+    assert.deepEqual(tool.inputSchema.required, ['tool_id', 'contract']);
+    const result = replies[2].result;
+    assert.equal(result.isError, undefined);
+    const parsed = JSON.parse(result.content[0].text);
+    assert.equal(parsed.toolId, entry.id);
+    if (protocolVersion === '2025-06-18') {
+      assert.deepEqual(result.structuredContent, parsed);
+      assert.ok(matches(tool.outputSchema, parsed));
+    } else assert.equal('structuredContent' in result, false);
+  }
 });

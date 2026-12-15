@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.centquery/mcp",
-  "description": "Read-only MCP server for CentQuery Direct APIs and Marketplace catalog discovery (x402 / Base).",
-  "version": "0.1.3",
+  "description": "Read-only MCP server for CentQuery data, analytics APIs and Marketplace discovery (x402 / Base).",
+  "version": "0.1.4",
   "repository": {
     "url": "https://github.com/CentQuery/centquery-mcp",
     "source": "github"
@@ -11,7 +11,7 @@
     {
       "registryType": "npm",
       "identifier": "@centquery/mcp",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "transport": {
         "type": "stdio"
       }

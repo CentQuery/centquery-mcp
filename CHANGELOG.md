@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4 (candidate)
+
+- Add dynamic read-only discovery of published analytics APIs and individual JSON contracts.
+- Validate catalog shape, published IDs and fixed official contract paths; no arbitrary URLs or redirects.
+- Preserve the original five tools, three protocol versions, zero runtime dependencies and the existing payment boundary.
+- Expand offline tests and packed-artifact smoke check to seven tools.
+
 ## 0.1.3 (candidate)
 
 - Add a published security policy and changelog.
