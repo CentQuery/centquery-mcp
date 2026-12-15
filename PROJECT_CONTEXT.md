@@ -90,3 +90,9 @@ Last updated: 2026-12-14. Public repository (`CentQuery/centquery-mcp`).
 
 - Equal co-founder authority recorded in `AGENTS.md`. Vasco may authorize and carry out production discovery changes without obtaining Tomás's additional approval. Technical checks, existing read-only MCP scope, and safeguards remain unchanged.
 - PR #154 remains a separate code change; this governance update does not attest to an independent code review or deployment. No payment, DNS or cloud changes were performed for this governance update.
+
+## Analytics discovery 0.1.4 candidate (2026-12-15)
+
+- Core six-offer release completed (Core context commit 0dfce52): four Data + six Tools live; exact production API/Pages/custom-domain catalog and 24 contracts parity verified by operator. No additional real payment or authenticated recovery evidence for new offers.
+- Candidate adds two read-only MCP functions: list live published analytics catalog and retrieve one of four contract documents by published ID and contract kind. Catalog and fixed path validation prevent arbitrary URL fetches; all requests are GET, redirect-disabled, 15s timeout and 64 KiB per response. No user dataset upload, POST, payment, wallet, signing or dependencies. Preserve five existing functions and protocol negotiation. Update package/manifest/runtime to 0.1.4, docs, changelog, and packed release workflow expected count to seven. Add tests for six/current/future/empty catalog, all contract kinds, rejected paths and invalid arguments, upstream failure and legacy/structured compatibility.
+- Candidate tests, actual npm pack, live smoke, CI, merge, npm publication, official registry and Glama refresh pending. Repository main 0.1.3 source is not proof of npm publication; verify current public version before staging 0.1.4. No private operational data, credentials or paid actions required.
